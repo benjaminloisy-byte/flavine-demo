@@ -266,3 +266,7 @@ form.saisie .action-saisie.envoi { background: var(--red2) !important; border-co
 }
 
 .intro ul.benefices em, .intro #introTxt, .intro .accroche { text-wrap: balance; }
+
+/* bouton IT « Nouveau » */
+.intro-langs button, .langs button { position: relative; }
+sup.neuf { position: absolute; top: -9px; right: -10px; font: 800 9px/1 Figtree; letter-spacing: .03em; text-transform: uppercase; padding: 3px 6px; border-radius: 99px; background: #D1121B; color: #fff; }

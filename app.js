@@ -21,7 +21,7 @@
   // ── Outils ──
   const L = () => LANGS.indexOf(S.langue);
   const t = (k, v = {}) => { let s = (T[k] || [k])[L()] ?? T[k][0]; for (const x in v) s = s.replace("{" + x + "}", v[x]); return s; };
-  const loc = { fr: "fr-FR", en: "en-GB", es: "es-ES" };
+  const loc = { fr: "fr-FR", en: "en-GB", es: "es-ES", it: "it-IT" };
   const eur = (n) => new Intl.NumberFormat(loc[S.langue], { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
   const nb = (n) => new Intl.NumberFormat(loc[S.langue]).format(Math.round(n));
   const pts = (montant) => Math.floor(montant * POINTS_PAR_EURO);
@@ -151,7 +151,7 @@
         <div class="item"><span class="ico">🏥</span><div><b>${t("officine")}</b><small>${t("officine_s")}</small></div><span class="chev">›</span></div>
         <div class="item"><span class="ico">👥</span><div><b>${t("equipe")}</b><small>${t("equipe_s")}</small></div><span class="chev">›</span></div>
         <div class="item" data-act="notifs"><span class="ico">🔔</span><div><b>${t("notifs")}</b><small>${t("notifs_s")}</small></div><span class="chev">›</span></div>
-        <div class="item"><span class="ico">🌐</span><div><b>${t("langue")}</b></div><span class="langs">${LANGS.map((l) => `<button data-langue="${l}" class="${S.langue === l ? "on" : ""}">${l.toUpperCase()}</button>`).join("")}</span></div>
+        <div class="item"><span class="ico">🌐</span><div><b>${t("langue")}</b></div><span class="langs">${LANGS.map((l) => `<button data-langue="${l}" class="${S.langue === l ? "on" : ""}">${l.toUpperCase()}${l === "it" ? `<sup class="neuf">${t("lang_nouveau")}</sup>` : ""}</button>`).join("")}</span></div>
       </div>
       <div class="card theme-card"><div class="theme-h"><b>${t("apparence")}</b><small>${t("apparence_s")}</small></div>
         <div class="theme-pick">
@@ -188,7 +188,7 @@
     document.body.style.setProperty("--bg-page", S.theme === "light" ? "#f3f2ef" : "#07070a");
     $$("[data-t]").forEach((el) => (el.textContent = t(el.dataset.t)));
     $("#introTxt").textContent = t("demo_note");
-    $("#introLangs").innerHTML = LANGS.map((l) => `<button data-langue="${l}" class="${S.langue === l ? "on" : ""}">${l.toUpperCase()}</button>`).join("");
+    $("#introLangs").innerHTML = LANGS.map((l) => `<button data-langue="${l}" class="${S.langue === l ? "on" : ""}">${l.toUpperCase()}${l === "it" ? `<sup class="neuf">${t("lang_nouveau")}</sup>` : ""}</button>`).join("");
     rendreBord(); rendreProduits(); rendreCompte(); rendreFlavine();
     if (fiche && fiche.nom !== "ia") ouvrir(fiche.nom, fiche.arg);
     sauver();
@@ -374,17 +374,17 @@
   function comprendre(txt) {
     const s = " " + sansAccent(txt) + " ";
     const prod = PRODUITS.find((p) => p.alias.some((a) => s.includes(a)) || p.nom.some((n) => s.includes(sansAccent(n).split(" ")[0])));
-    const m = s.match(/(\d+(?:[.,]\d+)?)\s*(kg|kilo|kilos|g|gr|gramme|grammes|gramos)\b/);
+    const m = s.match(/(\d+(?:[.,]\d+)?)\s*(kg|kilo|kilos|chili|g|gr|gramme|grammes|gramos|grammi)\b/);
     let grammes = null; if (m) grammes = parseFloat(m[1].replace(",", ".")) * (m[2].startsWith("k") ? 1000 : 1);
     const a = (mots) => mots.some((w) => s.includes(w));
-    if (a(["coa", "certificat", "certificate", "certificado", "facture", "invoice", "factura", "bon de", "order form", "albaran", "document", "fiche de securite", "safety", "ficha", "fds", "sds"])) {
-      const k = a(["facture", "invoice", "factura"]) ? "facture" : a(["bon de", "order form", "albaran"]) ? "bon" : a(["coa", "certificat", "certificate", "certificado"]) ? "coa" : null;
+    if (a(["coa", "certificat", "certificate", "certificado", "certificato", "fattura", "bolla", "facture", "invoice", "factura", "bon de", "order form", "albaran", "document", "fiche de securite", "safety", "ficha", "fds", "sds"])) {
+      const k = a(["facture", "invoice", "factura", "fattura"]) ? "facture" : a(["bon de", "order form", "albaran", "bolla"]) ? "bon" : a(["coa", "certificat", "certificate", "certificado", "certificato"]) ? "coa" : null;
       return { type: "docs", k, prod };
     }
-    if (a(["ou en est", "suivi", "track", "where is", "donde esta", "seguimiento", "livraison", "delivery", "entrega", "ma commande", "my order", "mi pedido", "statut", "status", "estado"])) return { type: "suivi" };
-    if (a(["point", "fidelite", "loyalty", "puntos", "fidelidad"])) return { type: "points" };
+    if (a(["ou en est", "suivi", "track", "a che punto", "consegna", "il mio ordine", "where is", "donde esta", "seguimiento", "livraison", "delivery", "entrega", "ma commande", "my order", "mi pedido", "statut", "status", "estado"])) return { type: "suivi" };
+    if (a(["point", "fidelite", "loyalty", "puntos", "fidelidad", "punti", "fedelta"])) return { type: "points" };
     if (prod) return { type: "commande", prod, grammes };
-    if (a(["commander", "order", "pedir", "quiero", "acheter", "buy", "besoin", "need", "necesito", "ajoute", "add", "anade"])) {
+    if (a(["commander", "order", "pedir", "quiero", "ordinare", "vorrei", "acheter", "buy", "besoin", "need", "necesito", "ajoute", "add", "anade"])) {
       const reste = txt.replace(/\d+(?:[.,]\d+)?\s*(kg|kilos?|g|gr|grammes?|gramos)\b/gi, "").replace(/\b(j'aimerais|je voudrais|commander|order|pedir|quiero|i'd like to|i would like|de|du|of|un|une|a|el|la|le|des|kg)\b/gi, "").replace(/[^\p{L}\p{N} -]/gu, "").trim();
       return { type: "inconnu", nom: reste || txt };
     }
@@ -438,7 +438,7 @@
   // ── Micro : dictée Claude si la page la reçoit, sinon reconnaissance du navigateur, sinon démo ──
   let dictee = null, dicteeEnCours = false;
   try { if (window.claude && claude.use) claude.use("dictation").then((d) => { dictee = d; }).catch(() => {}); } catch (e) {}
-  const LOC_VOIX = { fr: "fr-FR", en: "en-GB", es: "es-ES" };
+  const LOC_VOIX = { fr: "fr-FR", en: "en-GB", es: "es-ES", it: "it-IT" };
   function ecouteUI(on, inp) {
     etatOrbe(on ? "ecoute" : null);
     $$("#btnMic, #btnParler").forEach((x) => x.classList.toggle("on", on));
