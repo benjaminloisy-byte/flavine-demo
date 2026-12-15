@@ -114,7 +114,7 @@
   .theme-lbl svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
   /* sur un vrai téléphone : la maquette prend tout l'écran, sans le cadre ni la notice */
-  @media (max-width: 500px) {
+  @media not all { /* plein écran mobile désactivé : l'app reste dans le téléphone */
     .page { padding: 0; gap: 0; display: block; }
     .intro, .island, .statusbar { display: none; }
     .phone { width: 100vw; height: 100dvh; border: 0; border-radius: 0; box-shadow: none; }
