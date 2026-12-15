@@ -82,7 +82,7 @@
   // ── Écrans ──
   let onglet = "bord", filtre = "tout", recherche = "";
   function aller(tab) {
-    onglet = tab; phone.dataset.tab = tab;
+    onglet = tab; phone.dataset.tab = tab; phone.classList.add("anime");
     $$(".tab").forEach((x) => x.classList.toggle("on", x.dataset.tab === tab));
     $$(".screen").forEach((s) => { const on = s.dataset.screen === tab; s.classList.toggle("on", on); if (on) s.scrollTop = 0; });
   }

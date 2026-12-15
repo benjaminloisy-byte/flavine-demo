@@ -270,3 +270,19 @@ form.saisie .action-saisie.envoi { background: var(--red2) !important; border-co
 /* bouton IT « Nouveau » */
 .intro-langs button, .langs button { position: relative; }
 sup.neuf { position: absolute; top: -9px; right: -10px; font: 800 9px/1 Figtree; letter-spacing: .03em; text-transform: uppercase; padding: 3px 6px; border-radius: 99px; background: #D1121B; color: #fff; }
+
+/* pas d'animation d'apparition à l'ouverture (l'écran restait vide quand le téléphone est plus bas dans la page) */
+.phone:not(.anime) .screen.on .card, .phone:not(.anime) .screen.on .actions, .phone:not(.anime) .screen.on .banner, .phone:not(.anime) .screen.on .chips { animation: none !important; }
+/* téléphone : texte plus court pour voir l'app plus vite */
+@media (max-width: 760px) {
+  .page { gap: 22px; padding-top: 24px; }
+  .intro-logo { height: 24px; margin-bottom: 16px; }
+  .intro .v-titre { font-size: 36px; margin-bottom: 10px; }
+  .intro .kicker { margin-bottom: 14px; }
+  .intro ul.benefices { gap: 10px; margin-bottom: 18px; }
+  .intro ul.benefices li { grid-template-columns: 28px 1fr; align-items: center; }
+  .intro ul.benefices i { width: 28px; height: 28px; font-size: 12px; }
+  .intro ul.benefices em { display: none; }
+  .intro ul.benefices b { margin: 0; font-size: 15px; }
+  .intro #introTxt { display: none; }
+}
