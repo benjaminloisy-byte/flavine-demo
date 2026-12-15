@@ -1,0 +1,224 @@
+/* Prototype Flavine v4 : compléments à base.css (styles de la maquette d'Ernest) */
+.tab em, .tab-ia em { font-style: normal; }
+.tab-ia em, .tab-logo { display: none; }
+.intro-logo { height: 34px; margin-bottom: 18px; }
+.intro-langs { display: flex; gap: 8px; margin-top: 16px; }
+.intro-langs button, .langs button {
+  border: 0; padding: 9px 16px; border-radius: 99px; background: rgba(0,0,0,.07); color: inherit;
+  font: 700 13px Figtree; cursor: pointer;
+}
+.intro-langs button.on { background: #14151a; color: #fff; }
+.langs { display: flex; gap: 6px; }
+.langs button { background: var(--card2); color: var(--txt); padding: 7px 12px; }
+.langs button.on { background: var(--red2); color: #fff; }
+
+/* une seule fiche, dont le contenu change */
+.sheet { overflow-y: auto; scrollbar-width: none; }
+.sheet::-webkit-scrollbar { display: none; }
+.sheet-x {
+  position: absolute; top: 12px; right: 14px; width: 32px; height: 32px; border-radius: 50%; border: 0;
+  background: var(--card2); color: var(--txt); font-size: 20px; line-height: 1; cursor: pointer;
+}
+.phone.light .sheet-x { background: #ecebe7; }
+.sheet .slide { margin-top: 6px; }
+.slide .txt, .slide #slideTxt { position: relative; z-index: 1; }
+.prop, .slide, .sheet .sh-top { -webkit-user-select: none; user-select: none; }
+
+.item .mol, .sh-top .mol, .prop .mol { flex: none; }
+.empty { text-align: center; color: var(--mute); padding: 26px 10px; font-size: 14.5px; }
+.empty .btn { display: inline-block; padding: 12px 22px; margin-top: 12px; }
+.ligne .q { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.ligne .q button {
+  width: 26px; height: 26px; border-radius: 50%; border: 0; background: var(--card2); color: var(--txt);
+  font-size: 15px; cursor: pointer;
+}
+.ligne .q a { color: var(--mute); font-size: 12px; cursor: pointer; text-decoration: underline; }
+.champ .cp { cursor: pointer; }
+.champ .cp.ok { color: var(--green); }
+.btn { border: 0; color: var(--txt); font-family: Figtree; }
+.btn.w { color: #000; }
+.btn.rouge { background: var(--red2); color: #fff; }
+.btns.un { grid-template-columns: 1fr; }
+.note-demo { color: var(--mute); font-size: 12px; line-height: 1.45; text-align: center; margin: 14px 6px 0; text-wrap: balance; }
+.pill-demo {
+  font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--mute);
+  border: 1px solid var(--line); padding: 4px 8px; border-radius: 99px;
+}
+.marque-d { display: flex; align-items: center; gap: 8px; }
+.round { cursor: pointer; }
+.search.large input {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--txt); font: 500 15px Figtree;
+}
+.search.large input::placeholder { color: var(--mute); }
+.tl.attente::before { background: var(--amber); box-shadow: 0 0 0 6px rgba(255, 181, 71, .2); }
+.banner.track.pay { background: linear-gradient(120deg, rgba(255,181,71,.18), rgba(255,181,71,.05)); border-color: rgba(255,181,71,.3); }
+.banner.track.pay .track-k, .banner.track.pay .track-k i { color: var(--amber); }
+.banner.track.pay .track-k i { background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+.banner.track.pay .go { background: var(--amber); color: #3a2400; }
+.phone.light .banner.track.pay { background: linear-gradient(120deg, rgba(194,122,0,.14), rgba(194,122,0,.04)); }
+.phone.light .banner.track.pay .go { color: #fff; }
+.villes { color: var(--mute); font-size: 12.5px; line-height: 1.5; padding: 0 18px 14px; }
+.acces { margin-top: 18px; padding: 14px 16px; border-radius: 18px; background: var(--card); font-size: 13px; color: var(--mute); text-align: center; text-wrap: balance; }
+
+/* documents */
+.doc-l { display: grid; grid-template-columns: 38px 1fr auto; gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.doc-l .ico { width: 38px; height: 38px; border-radius: 12px; background: var(--card2); display: grid; place-items: center; font-size: 15px; font-weight: 800; color: var(--red); }
+.doc-l b { display: block; font-size: 14.5px; font-weight: 650; }
+.doc-l small { color: var(--mute); font-size: 12.5px; }
+.doc-l .dl { color: var(--mute); font-size: 13px; font-weight: 700; cursor: pointer; }
+
+/* agent IA */
+.fil { max-height: none; }
+.ia-zone { display: grid; gap: 10px; margin-bottom: 14px; }
+.ia.tape { display: inline-flex; gap: 4px; }
+.ia.tape i { width: 7px; height: 7px; border-radius: 50%; background: var(--mute); animation: tape 1s infinite; }
+.ia.tape i:nth-child(2) { animation-delay: .15s; } .ia.tape i:nth-child(3) { animation-delay: .3s; }
+@keyframes tape { 50% { opacity: .25; transform: translateY(-2px); } }
+.prop .l .mini { display: flex; align-items: center; gap: 10px; }
+.prop .mol { width: 38px; height: 38px; font-size: 13px; }
+.prop .seg { margin-bottom: 12px; }
+.prop .doc-l:last-child { border-bottom: 0; }
+.prop .btn { padding: 12px 0; }
+.sugg { flex-wrap: wrap; overflow: visible; }
+.sugg .chip { cursor: pointer; }
+form.saisie { padding: 0 7px 0 18px; }
+form.saisie input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--txt); font: 500 15px Figtree; }
+form.saisie input::placeholder { color: var(--mute); }
+form.saisie button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--red2); color: #fff; font-weight: 800; font-size: 16px; cursor: pointer; }
+.phone.light form.saisie button { background: #D1121B; }
+.champ input, .champ textarea { width: 100%; border: 0; outline: 0; background: none; color: var(--txt); font: 600 14.5px Figtree; padding: 2px 0 0; }
+.champ.col { display: block; }
+
+/* bannière d'accueil cliquable */
+[data-act] { cursor: pointer; }
+
+/* ── Ordinateur : l'app prend toute la fenêtre, barre de navigation à gauche ── */
+@media (min-width: 1000px) {
+  html, body { background: var(--bg-page, #07070a); }
+  .page { display: block; padding: 0; }
+  .intro, .island, .statusbar { display: none; }
+  .phone { width: 100vw; height: 100vh; border: 0; border-radius: 0; box-shadow: none; }
+  .tabbar {
+    top: 0; bottom: 0; right: auto; width: 248px; height: auto; padding: 26px 16px;
+    display: flex; flex-direction: column; align-items: stretch; gap: 4px;
+    background: var(--card) !important; border-right: 1px solid var(--line);
+  }
+  .tab-logo { display: block; padding: 4px 12px 26px; }
+  .tab-logo img { height: 30px; }
+  .phone:not(.light) .tab-logo img { filter: brightness(0) invert(1); }
+  .tab { display: flex; justify-content: flex-start; gap: 12px; padding: 12px 14px; border-radius: 14px; font-size: 14.5px; }
+  .tab.on { background: var(--card2); }
+  .tab svg { width: 21px; height: 21px; }
+  .tab.on svg { transform: none; }
+  .tab-ia { order: 10; margin-top: auto; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; background: var(--card2); }
+  .tab-ia em { display: block; font-weight: 700; font-size: 14.5px; color: var(--txt); }
+  .tab-ia .bulle { width: 40px; height: 40px; border-radius: 13px; margin: 0; }
+  .screens { left: 248px; }
+  .screen { padding: 40px max(40px, calc((100% - 760px) / 2)) 60px; }
+  .screen .marque img { display: none; }
+  .screen .marque { justify-content: flex-end; min-height: 38px; }
+  .scrim { left: 248px; }
+  .sheet {
+    left: auto; right: 0; top: 0; bottom: 0; width: 460px; max-height: none; border-radius: 0;
+    padding: 30px 28px; transform: translateX(105%);
+  }
+  .sheet.on { transform: none; }
+  .grab { display: none; }
+  .toast { left: auto; right: 24px; width: 380px; top: 24px; }
+}
+.btns.un { gap: 8px; }
+.champ b { font-size: 14px; }
+.champ div { min-width: 0; }
+.champ b { overflow: hidden; text-overflow: ellipsis; display: block; }
+
+
+/* paiement dans l'app */
+.pay-etapes { display: grid; gap: 10px; margin: 6px 0 14px; }
+.pay-etapes div { display: flex; align-items: center; gap: 12px; font-size: 14.5px; font-weight: 600; text-wrap: balance; }
+.pay-etapes i { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--card2); display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 13px; }
+.secu { text-align: center; color: var(--mute); font-size: 12.5px; margin: 12px 0 0; }
+.pay-ok { text-align: center; padding: 10px 0 6px; }
+.pay-ok .rond { width: 72px; height: 72px; border-radius: 50%; margin: 6px auto 14px; display: grid; place-items: center; background: var(--green); color: #052; font-size: 34px; font-weight: 900; animation: pop .5s cubic-bezier(.34,1.56,.64,1); }
+.phone.light .pay-ok .rond { color: #fff; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } }
+.seg.deux button { font-size: 13.5px; }
+
+/* onglet Flavine Points : le F du logo */
+.f-logo { display: block; width: 25px; height: 24px; background: url(flavine-logo.png) no-repeat 0 0 / auto 46px; }
+.tab:not(.on) .f-logo { opacity: .55; }
+.phone:not(.light) .tab:not(.on) .f-logo { filter: grayscale(1) brightness(1.8); }
+
+/* écran des points, façon solde */
+.pts-hero { text-align: center; margin: 22px 0 26px; }
+.pts-hero small { font-size: 13px; color: var(--mute); font-weight: 600; }
+.pts-hero .num { display: block; margin: 6px 0 4px; font-family: "Inter Tight"; font-weight: 700; font-size: 60px; letter-spacing: -.05em; line-height: 1; }
+.pts-hero .num sup { font-size: 22px; vertical-align: 26px; margin-left: 4px; letter-spacing: 0; color: var(--mute); }
+.phone.light .pts-hero .pill { background: rgba(0,0,0,.06); }
+.titre.petit { display: block; }
+.titre.petit h2 { font-size: 22px; }
+.titre.petit span { display: block; margin-top: 2px; }
+.titre.petit span { font-size: 12px; }
+.cartes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 4px; }
+.carte { position: relative; aspect-ratio: 1.58; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; overflow: hidden; box-shadow: 0 10px 24px -14px rgba(0,0,0,.6); transition: transform .25s var(--spring); }
+.carte:active { transform: scale(.96); }
+.carte .v { font-family: "Inter Tight"; font-weight: 800; font-size: 22px; letter-spacing: -.03em; }
+.carte .cout { position: absolute; right: 12px; bottom: 12px; font-size: 11.5px; font-weight: 800; padding: 4px 9px; border-radius: 99px; background: rgba(255,255,255,.16); }
+.carte .cout.manque { opacity: .5; }
+.carte.grande { aspect-ratio: 1.7; padding: 20px; margin-top: 8px; }
+.carte.grande .v { font-size: 34px; }
+.ligne span { color: var(--mute); }
+@media (min-width: 1000px) { .cartes { grid-template-columns: repeat(4, 1fr); } .tab .f-logo { width: 25px; } }
+
+/* bouton Payer (rassurant, sans glisser) */
+.btn-payer { width: 100%; height: 58px; border: 0; border-radius: 99px; background: var(--red2); color: #fff; font: 750 16.5px Figtree; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 10px 24px -12px rgba(209,18,27,.7); transition: transform .2s var(--spring), background .3s; }
+.btn-payer:active { transform: scale(.97); }
+.btn-payer .cad { font-size: 15px; }
+.btn-payer.en-cours { background: var(--green); color: #052; box-shadow: none; }
+.phone.light .btn-payer { background: #D1121B; }
+.phone.light .btn-payer.en-cours { background: var(--green); color: #fff; }
+.roue { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid currentColor; border-right-color: transparent; animation: tourne .8s linear infinite; }
+@keyframes tourne { to { transform: rotate(360deg); } }
+
+/* barre du bas opaque : le contenu ne transparaît plus quand on fait défiler */
+.tabbar { background: rgba(7, 7, 10, 0.97) !important; border-top: 1px solid var(--line); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+.phone.light .tabbar { background: rgba(243, 242, 239, 0.97) !important; }
+@media (min-width: 1000px) { .tabbar, .phone.light .tabbar { background: var(--card) !important; border-top: 0; } }
+
+/* ── « Demandez à Flavine » : orbe en lignes fines, micro sobre ── */
+.ia-hero { display: grid; justify-items: center; text-align: center; gap: 10px; padding: 0 0 14px; }
+.ia-hero h3 { font-size: 26px; }
+.ia-hero .sous { margin: 2px 0 0; }
+.orbe { width: 132px; height: 132px; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 50%; }
+.orbe canvas { width: 100%; height: 100%; display: block; }
+.parler { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: transparent; color: var(--mute); padding: 8px 16px; border-radius: 99px; font: 600 13.5px Figtree; cursor: pointer; }
+.parler svg, .action-saisie svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.parler.on { color: var(--red); border-color: currentColor; }
+.ia-hero.compact { grid-template-columns: 48px 1fr; justify-items: start; text-align: left; gap: 12px; padding: 0 40px 10px 0; align-items: center; }
+.ia-hero.compact .orbe { width: 48px; height: 48px; }
+.ia-hero.compact .parler { display: none; }
+.ia-hero.compact h3 { font-size: 20px; }
+.cartes-ia { display: grid; gap: 6px; margin-bottom: 12px; }
+.cartes-ia .chip { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 14px; background: transparent; border: 1px solid var(--line); font-weight: 600; font-size: 13.5px; }
+.cartes-ia .chip b { display: none; }
+#iaHero.compact ~ .cartes-ia { display: flex; flex-wrap: wrap; }
+#iaHero.compact ~ .cartes-ia .chip { padding: 7px 12px; font-size: 12.5px; border-radius: 99px; }
+form.saisie { padding: 0 6px 0 18px; }
+form.saisie .action-saisie { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line) !important; background: transparent !important; color: var(--txt); display: grid; place-items: center; cursor: pointer; flex: none; box-shadow: none; }
+form.saisie .action-saisie.on { color: var(--red); border-color: currentColor !important; }
+form.saisie .action-saisie.envoi { background: var(--red2) !important; border-color: transparent !important; color: #fff; }
+.phone.light form.saisie .action-saisie.envoi { background: #D1121B !important; }
+
+/* avatar de l'officine : petite pharmacie en lignes fines */
+.avatar-ligne { width: 84px; height: 84px; margin: 0 auto 12px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); display: grid; place-items: center; }
+.avatar-ligne svg { width: 46px; height: 46px; fill: none; stroke: var(--txt); stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
+.avatar-ligne .croix { stroke: var(--red); }
+.phone.light .avatar-ligne .croix { stroke: #D1121B; }
+
+/* carte Apparence : marges intérieures (la règle .card écrasait le padding) */
+.card.theme-card { padding: 16px; }
+.theme-opt { min-width: 0; }
+
+/* bouton Payer plus doux : neutre, avec la mention SEPA */
+.btn-payer { background: var(--txt) !important; color: var(--bg) !important; box-shadow: none; font-size: 15.5px; gap: 12px; }
+.btn-payer .sepa { font: 800 11px/1 "Inter Tight", Arial, sans-serif; letter-spacing: .08em; padding: 5px 8px; border-radius: 6px; border: 1.5px solid currentColor; opacity: .85; }
+.btn-payer.en-cours { background: var(--green) !important; color: #fff !important; }
