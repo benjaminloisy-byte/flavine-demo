@@ -86,7 +86,7 @@ const T = {
   v_kicker: ["Prototype V2", "Prototype V2", "Prototipo V2"],
   v_tag: ["Vos matières premières pharmaceutiques, commandées en une phrase. L'IA de Flavine s'occupe du reste.", "Your pharmaceutical raw materials, ordered in one sentence. Flavine's AI handles the rest.", "Sus materias primas farmacéuticas, pedidas en una frase. La IA de Flavine se encarga del resto."],
   v_b1t: ["Demandez à Flavine", "Ask Flavine", "Pregunte a Flavine"],
-  v_b1: ["Commandez à l'écrit ou à la voix : l'IA trouve le produit et prépare le panier.", "Order by typing or speaking: the AI finds the product and fills the cart.", "Pida por escrito o de viva voz: la IA encuentra el producto y prepara el carrito."],
+  v_b1: ["À l'écrit ou à la voix, l'IA trouve le produit, prépare le panier et retrouve vos factures, bons de commande et CoA. Tout.", "Typed or spoken, the AI finds the product, fills the cart and pulls up your invoices, order forms and CoAs. Everything.", "Por escrito o de viva voz, la IA encuentra el producto, prepara el carrito y recupera sus facturas, albaranes y CoA. Todo."],
   v_b2t: ["Vos documents en une seconde", "Your documents in a second", "Sus documentos en un segundo"],
   v_b2: ["CoA, factures et bons de commande retrouvés sans chercher.", "CoAs, invoices and order forms found without searching.", "CoA, facturas y albaranes encontrados sin buscar."],
   v_b3t: ["Chaque livraison suivie", "Every delivery tracked", "Cada entrega seguida"],
