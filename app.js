@@ -35,7 +35,7 @@
     return `<span class="mol ${size}" style="background:${bg};color:${S.theme === "light" ? fgc : fg}">${p.c}</span>`;
   };
   const montantLignes = (lignes) => lignes.reduce((s, [id, i, n]) => s + P(id).tailles[i][1] * n, 0);
-  const descLignes = (lignes) => lignes.map(([id, i, n]) => `${nomP(P(id))} · ${n > 1 ? n + " × " : ""}${P(id).tailles[i][0]}`).join(", ");
+  const descLignes = (lignes) => lignes.map(([id, i, n]) => `${nomP(P(id))} · ${n > 1 ? n + "\u00a0×\u00a0" : ""}${P(id).tailles[i][0].replace(" ", "\u00a0")}`).join(", ");
 
   function toast(txt) {
     $("#toastTxt").textContent = txt;
