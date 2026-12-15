@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#07070a" />
-<title>Flavine · prototype V2</title>
+<title>Flavine App · prototype V2</title>
 <link rel="icon" href="icon-192x192.png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="manifest" href="manifest.webmanifest" />
@@ -12,19 +12,25 @@
 <meta name="robots" content="noindex, nofollow" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..800&family=Figtree:wght@400..800&display=swap" />
-<link rel="stylesheet" href="base.css" />
-<link rel="stylesheet" href="prototype.css" />
+<link rel="stylesheet" href="base.css?v=3" />
+<link rel="stylesheet" href="prototype.css?v=3" />
 </head>
 <body>
 <div class="page">
   <div class="intro">
     <img src="flavine-logo.png" alt="Flavine" class="intro-logo" />
+    <h1 class="v-titre">Flavine App</h1>
     <p class="kicker" data-t="v_kicker"></p>
-    <h1 data-t="ia_nom">Demandez à Flavine</h1>
     <p class="accroche" data-t="v_tag"></p>
-    <ul><li data-t="v_l1"></li><li data-t="v_l2"></li><li data-t="v_l3"></li><li data-t="v_l4"></li></ul>
-    <p id="introTxt"></p>
+    <ul class="benefices">
+      <li><i>✦</i><span><b data-t="v_b1t"></b><em data-t="v_b1"></em></span></li>
+      <li><i>◎</i><span><b data-t="v_b2t"></b><em data-t="v_b2"></em></span></li>
+      <li><i>↗</i><span><b data-t="v_b3t"></b><em data-t="v_b3"></em></span></li>
+      <li><i>€</i><span><b data-t="v_b4t"></b><em data-t="v_b4"></em></span></li>
+      <li><i>★</i><span><b data-t="v_b5t"></b><em data-t="v_b5"></em></span></li>
+    </ul>
     <div class="intro-langs" id="introLangs"></div>
+    <p id="introTxt"></p>
   </div>
 
   <div class="phone" id="phone" data-tab="bord">
@@ -52,7 +58,7 @@
     <div class="toast" id="toast"><i>✓</i><span id="toastTxt"></span></div>
   </div>
 </div>
-<script src="donnees.js"></script>
-<script src="app.js"></script>
+<script src="donnees.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

@@ -244,3 +244,25 @@ form.saisie .action-saisie.envoi { background: var(--red2) !important; border-co
   .tab { font-size: 9.5px; }
   .tab-ia .bulle { width: 42px; height: 42px; }
 }
+
+/* ── Vitrine v2 : page écrite à gauche, téléphone à droite ── */
+.page { max-width: 1120px; margin: 0 auto; gap: 72px; padding: 48px 32px; }
+.intro { max-width: 470px; color: #14161c; }
+.intro-logo { height: 30px; margin-bottom: 26px; }
+.intro .v-titre { font-family: "Inter Tight"; font-size: 54px; letter-spacing: -.045em; line-height: 1; margin: 0 0 12px; }
+.intro .kicker { margin: 0 0 18px; background: transparent; color: #D1121B; border: 1px solid rgba(209,18,27,.35); }
+.intro .accroche { font-size: 19px; font-weight: 500; line-height: 1.45; color: #2b2e36; margin: 0 0 26px; text-wrap: pretty; }
+.intro ul.benefices { list-style: none; padding: 0; margin: 0 0 26px; display: grid; gap: 16px; }
+.intro ul.benefices li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
+.intro ul.benefices li::before { display: none; }
+.intro ul.benefices i { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(20,21,26,.14); display: grid; place-items: center; font-style: normal; font-size: 14px; color: #D1121B; }
+.intro ul.benefices b { display: block; font-size: 15.5px; color: #14161c; margin: 1px 0 2px; }
+.intro ul.benefices em { display: block; font-style: normal; font-size: 14px; line-height: 1.45; color: #5b5f6a; text-wrap: pretty; }
+.intro-langs { margin: 0 0 14px; }
+@media (max-width: 760px) {
+  .page { padding: 32px 18px 44px; gap: 30px; }
+  .intro .v-titre { font-size: 42px; }
+  .intro .accroche { font-size: 17px; }
+}
+
+.intro ul.benefices em, .intro #introTxt, .intro .accroche { text-wrap: balance; }
