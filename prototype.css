@@ -305,3 +305,26 @@ sup.neuf { position: absolute; top: -9px; right: -10px; font: 800 9px/1 Figtree;
 .phone:not(.light)[data-tab="produits"] .tabbar { background: rgba(14,14,20,.55) !important; backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5); border-top: 1px solid rgba(255,255,255,.08); }
 .phone.light[data-tab="produits"] { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%23e3202a' stroke-opacity='.12' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M120 60l52 30v60l-52 30-52-30V90z'/%3E%3Cpath d='M132 82l30 17M132 158l30-17M80 99v42'/%3E%3Cpath d='M172 150l52 30v60l-52 30-52-30'/%3E%3Cpath d='M224 180l52-30 52 30v60l-52 30-52-30'/%3E%3Cpath d='M276 150v-52l40-24M276 270v52l-40 24M328 240l40 24'/%3E%3C/g%3E%3Cg fill='%23e3202a' fill-opacity='.14' font-family='sans-serif' font-size='22' font-weight='700'%3E%3Ctext x='320' y='70'%3EOH%3C/text%3E%3Ctext x='212' y='366'%3EN%3C/text%3E%3Ctext x='372' y='280'%3ECl%3C/text%3E%3C/g%3E%3C/svg%3E") 90px -40px/420px 420px no-repeat, linear-gradient(180deg, #faf6f1, #f1ece6); }
 .phone:not(.light)[data-tab="produits"] { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%23ff3b47' stroke-opacity='.2' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M120 60l52 30v60l-52 30-52-30V90z'/%3E%3Cpath d='M132 82l30 17M132 158l30-17M80 99v42'/%3E%3Cpath d='M172 150l52 30v60l-52 30-52-30'/%3E%3Cpath d='M224 180l52-30 52 30v60l-52 30-52-30'/%3E%3Cpath d='M276 150v-52l40-24M276 270v52l-40 24M328 240l40 24'/%3E%3C/g%3E%3Cg fill='%23ff3b47' fill-opacity='.22' font-family='sans-serif' font-size='22' font-weight='700'%3E%3Ctext x='320' y='70'%3EOH%3C/text%3E%3Ctext x='212' y='366'%3EN%3C/text%3E%3Ctext x='372' y='280'%3ECl%3C/text%3E%3C/g%3E%3C/svg%3E") 90px -40px/420px 420px no-repeat, #08080b; }
+
+/* ── Écrire à l'équipe : messagerie humaine, sans orbe ni micro (Ben 16/12) ── */
+.chat-tete { display: flex; align-items: center; gap: 12px; padding: 4px 2px 12px; border-bottom: 1px solid var(--line); }
+.chat-tete h3 { margin: 0 0 3px; font-size: 18px; }
+.chat-av { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--card2); display: grid; place-items: center; color: var(--txt); }
+.chat-av svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+.chat-humain { display: flex; align-items: center; gap: 6px; color: var(--green); font-size: 13px; font-weight: 600; }
+.chat-humain i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+.chat-horaires { margin: 10px 2px 0; color: var(--mute); font-size: 12.5px; text-wrap: pretty; }
+.chat-fil { display: flex; flex-direction: column; gap: 10px; padding: 16px 0 14px; min-height: 230px; }
+.chat-jour { align-self: center; font-size: 11.5px; font-weight: 600; color: var(--mute); padding: 4px 10px; border-radius: 99px; background: var(--card2); }
+.bul { max-width: 82%; padding: 11px 14px 8px; border-radius: 18px; font-size: 14.5px; line-height: 1.45; text-wrap: pretty; }
+.bul small { display: block; margin-top: 5px; font-size: 11px; opacity: .65; }
+.bul.eux { align-self: flex-start; background: var(--card2); color: var(--txt); border-bottom-left-radius: 6px; }
+.bul.moi { align-self: flex-end; background: var(--txt); color: var(--bg); border-bottom-right-radius: 6px; }
+.bul.moi small { text-align: right; }
+.chat-info { align-self: center; max-width: 88%; margin: 2px 0 0; text-align: center; color: var(--mute); font-size: 12px; line-height: 1.45; text-wrap: balance; }
+.chat-saisie { display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 6px 0 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); }
+.phone.light .chat-saisie { background: #fff; border-color: rgba(0,0,0,.12); }
+.chat-saisie input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--txt); font: 500 15px Figtree; }
+.chat-saisie input::placeholder { color: var(--mute); }
+.chat-saisie button { flex: none; width: 38px; height: 38px; border-radius: 10px; border: 0; background: var(--txt); color: var(--bg); display: grid; place-items: center; cursor: pointer; }
+.chat-saisie button svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

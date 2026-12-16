@@ -163,7 +163,7 @@
         <div class="item"><span class="ico">🛡️</span><div><b>${t("fl_qualite")}</b><small>${t("fl_qualite_s")}</small></div><span class="chev">›</span></div>
         <div class="item"><span class="ico">🌍</span><div><b>${t("fl_implant")}</b><small>${t("fl_villes")}</small></div></div>
       </div>
-      <div class="card menu"><div class="item" data-act="ia"><span class="ico">💬</span><div><b>${t("ecrire")}</b><small>${t("ecrire_s")}</small></div><span class="chev">›</span></div></div>
+      <div class="card menu"><div class="item" data-act="equipe"><span class="ico">💬</span><div><b>${t("ecrire")}</b><small>${t("ecrire_s")}</small></div><span class="chev">›</span></div></div>
       <p class="note-demo">${t("demo_note")}</p>
       <div class="btns un" style="margin-top:12px"><button class="btn" data-act="reset">${t("reinitialiser")}</button></div>`;
   }
@@ -311,6 +311,17 @@
     notifs: () => `<h3>${t("notif_titre")}</h3><p class="sous"></p>
       <div class="doc-l" data-act="suivi" data-ref="FLV-261211-EKFG"><span class="ico">🚚</span><div><b>${t("notif_1")}</b><small>FLV-261211-EKFG</small></div><span class="chev">›</span></div>
       <div class="doc-l" data-act="docs" data-k="coa"><span class="ico">✓</span><div><b>${t("notif_2")}</b><small>${esc(nomP(P("clo")))}</small></div><span class="chev">›</span></div>`,
+    equipe: () => `<div class="chat-tete">
+        <span class="chat-av"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.3-3.6 4-5.4 7-5.4s5.7 1.8 7 5.4"/></svg></span>
+        <div><h3>${t("eq_nom")}</h3><small class="chat-humain"><i></i>${t("eq_humain")}</small></div>
+      </div>
+      <p class="chat-horaires">${t("eq_horaires")}</p>
+      <div class="chat-fil" id="eqFil">
+        <span class="chat-jour">${t("eq_jour")}</span>
+        <div class="bul eux">${t("eq_bonjour")}<small>${t("eq_signe")} · 9:12</small></div>
+      </div>
+      <form class="chat-saisie" id="eqForm"><input id="eqInput" autocomplete="off" placeholder="${esc(t("eq_placeholder"))}"><button type="submit" aria-label="${esc(t("eq_envoye"))}"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>
+      <p class="note-demo">${t("eq_demo")}</p>`,
     ia: () => `<div class="ia-hero" id="iaHero">
         <button class="orbe" id="orbe" aria-label="${esc(t("ia_parler"))}"><canvas id="orbeCv" width="264" height="264"></canvas></button>
         <div class="ia-titres"><h3>${t("ia_nom")}</h3><p class="sous">${t("ia_sous")}</p></div>
@@ -324,6 +335,16 @@
 
   // ── Comportements après ouverture ──
   const APRES = {
+    equipe: (b) => {
+      const f = $("#eqForm", b), inp = $("#eqInput", b), fil = $("#eqFil", b);
+      f.onsubmit = (e) => {
+        e.preventDefault(); const v = inp.value.trim(); if (!v) return; inp.value = "";
+        const h = new Date(); const hh = `${h.getHours()}:${String(h.getMinutes()).padStart(2, "0")}`;
+        fil.insertAdjacentHTML("beforeend", `<div class="bul moi">${esc(v)}<small>${hh} · ${t("eq_envoye")} ✓</small></div>`);
+        if (!fil.querySelector(".chat-info")) setTimeout(() => { fil.insertAdjacentHTML("beforeend", `<p class="chat-info">${t("eq_transmis")}</p>`); $("#sheet").scrollTop = 1e6; }, 700);
+        $("#sheet").scrollTop = 1e6;
+      };
+    },
     carte: (b, a) => {
       const sl = $(".slide", b);
       if (sl) glisseur(sl, () => { S.points -= a.p; (S.echanges = S.echanges || []).unshift({ id: a.id, v: a.v, p: a.p }); sauver(); rendreTout(); fermer(); toast(t("pts_echange_ok")); });
@@ -554,6 +575,7 @@
     else if (a === "demande") ouvrir("demande", {});
     else if (a === "notifs") ouvrir("notifs");
     else if (a === "ia") ouvrir("ia");
+    else if (a === "equipe") ouvrir("equipe");
     else if (a === "onglet-points") aller("flavine");
     else if (a === "ia-points") { ouvrir.premier = t("pts_titre"); ouvrir("ia"); }
     else if (a === "voir-produits") { fermer(); aller("produits"); }
@@ -591,6 +613,8 @@
     if (ecran === "payer") { S.panier = [["bac", 1, 1], ["ami", 2, 1]]; const c = commander(); ouvrir("payer", { ref: c.ref }); }
     if (ecran === "paye") { S.panier = [["bac", 1, 1], ["ami", 2, 1]]; const c = commander(); c.statut = "payee"; S.points += pts(montantLignes(c.lignes)); rendreBord(); ouvrir("paye", { ref: c.ref }); }
     if (ecran === "suivi") ouvrir("suivi", { ref: "FLV-261211-EKFG" });
+    if (ecran === "equipe") { aller("compte"); ouvrir("equipe"); }
+    if (ecran === "equipe-msg") { aller("compte"); ouvrir("equipe"); $("#eqInput").value = t("eq_exemple"); $("#eqForm").requestSubmit(); }
     if (ecran === "ia") { ouvrir.premier = t("ia_s1"); ouvrir("ia"); }
     if (ecran === "ia-doc") { ouvrir.premier = t("ia_s2"); ouvrir("ia"); }
   }
