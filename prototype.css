@@ -286,3 +286,22 @@ sup.neuf { position: absolute; top: -9px; right: -10px; font: 800 9px/1 Figtree;
   .intro ul.benefices b { margin: 0; font-size: 15px; }
   .intro #introTxt { display: none; }
 }
+
+/* ── Fond 8 « Grande formule » de Marius, choisi par Ben le 16/12, écran Produits (clair et sombre) + effet verre ── */
+.phone[data-tab="produits"] { background-attachment: local; }
+.phone[data-tab="produits"] .tabbar { background: transparent !important; }
+/* ── effet verre, clair ── */
+.phone.light[data-tab="produits"] #scrProduits .card, .phone.light[data-tab="produits"] #scrProduits .banner, .phone.light[data-tab="produits"] #scrProduits .search, .phone.light[data-tab="produits"] #scrProduits .round, .phone.light[data-tab="produits"] #scrProduits .pill {
+  background: rgba(255,255,255,.38) !important; backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  border: 1px solid rgba(255,255,255,.75); box-shadow: 0 8px 30px rgba(120,40,40,.08), inset 0 1px 0 rgba(255,255,255,.8);
+}
+.phone.light[data-tab="produits"] #scrProduits .banner { background: rgba(255,236,236,.5) !important; border-color: rgba(227,32,42,.22); }
+.phone.light[data-tab="produits"] .tabbar { background: rgba(255,255,255,.5) !important; backdrop-filter: blur(22px) saturate(1.6); -webkit-backdrop-filter: blur(22px) saturate(1.6); border-top: 1px solid rgba(255,255,255,.8); }
+/* ── effet verre, sombre ── */
+.phone:not(.light)[data-tab="produits"] #scrProduits .card, .phone:not(.light)[data-tab="produits"] #scrProduits .banner, .phone:not(.light)[data-tab="produits"] #scrProduits .search, .phone:not(.light)[data-tab="produits"] #scrProduits .round, .phone:not(.light)[data-tab="produits"] #scrProduits .pill {
+  background: rgba(24,24,32,.42) !important; backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid rgba(255,255,255,.1); box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+}
+.phone:not(.light)[data-tab="produits"] .tabbar { background: rgba(14,14,20,.55) !important; backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5); border-top: 1px solid rgba(255,255,255,.08); }
+.phone.light[data-tab="produits"] { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%23e3202a' stroke-opacity='.12' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M120 60l52 30v60l-52 30-52-30V90z'/%3E%3Cpath d='M132 82l30 17M132 158l30-17M80 99v42'/%3E%3Cpath d='M172 150l52 30v60l-52 30-52-30'/%3E%3Cpath d='M224 180l52-30 52 30v60l-52 30-52-30'/%3E%3Cpath d='M276 150v-52l40-24M276 270v52l-40 24M328 240l40 24'/%3E%3C/g%3E%3Cg fill='%23e3202a' fill-opacity='.14' font-family='sans-serif' font-size='22' font-weight='700'%3E%3Ctext x='320' y='70'%3EOH%3C/text%3E%3Ctext x='212' y='366'%3EN%3C/text%3E%3Ctext x='372' y='280'%3ECl%3C/text%3E%3C/g%3E%3C/svg%3E") 90px -40px/420px 420px no-repeat, linear-gradient(180deg, #faf6f1, #f1ece6); }
+.phone:not(.light)[data-tab="produits"] { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%23ff3b47' stroke-opacity='.2' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M120 60l52 30v60l-52 30-52-30V90z'/%3E%3Cpath d='M132 82l30 17M132 158l30-17M80 99v42'/%3E%3Cpath d='M172 150l52 30v60l-52 30-52-30'/%3E%3Cpath d='M224 180l52-30 52 30v60l-52 30-52-30'/%3E%3Cpath d='M276 150v-52l40-24M276 270v52l-40 24M328 240l40 24'/%3E%3C/g%3E%3Cg fill='%23ff3b47' fill-opacity='.22' font-family='sans-serif' font-size='22' font-weight='700'%3E%3Ctext x='320' y='70'%3EOH%3C/text%3E%3Ctext x='212' y='366'%3EN%3C/text%3E%3Ctext x='372' y='280'%3ECl%3C/text%3E%3C/g%3E%3C/svg%3E") 90px -40px/420px 420px no-repeat, #08080b; }
